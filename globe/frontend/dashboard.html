@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Meteor Visibility Predictor - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+    <!-- Navbar / Header -->
+    <header class="dashboard-header glassmorphism">
+        <button id="back-btn" class="back-btn" onclick="window.location.href='index.html'">
+            &#8592; Back to Globe
+        </button>
+        <div class="header-title">
+            <h1>Meteor Dashboard</h1>
+        </div>
+        <div class="status-panel">
+            <span class="label">Backend: </span>
+            <span id="status-indicator" class="value text-yellow">Syncing...</span>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Section 1: Location Info -->
+        <section class="card glassmorphism loc-card">
+            <h2 id="loc-name">Identifying location...</h2>
+            <p id="loc-coords" class="coords-subtitle">Lat: --, Lon: --</p>
+            <div class="time-container">
+                <p id="current-date">--</p>
+                <h3 id="current-time">--:--:--</h3>
+            </div>
+        </section>
+
+        <!-- Section 2: Map Visualization -->
+        <section class="card glassmorphism map-card">
+            <div class="heatmap-header">
+                <h3>Local Heatmap</h3>
+                <div class="legend">
+                    <div class="legend-item"><span class="color-box high"></span> High</div>
+                    <div class="legend-item"><span class="color-box med"></span> Med</div>
+                    <div class="legend-item"><span class="color-box low"></span> Low</div>
+                </div>
+            </div>
+            <div class="map-container" id="dashboard-map" style="z-index: 1;"></div>
+        </section>
+
+        <!-- Section 3: Meteor Visibility -->
+        <section class="card glassmorphism vis-card">
+            <h3>Meteor Visibility</h3>
+            <div id="prediction-badge" class="badge">Loading...</div>
+            <div class="vis-details">
+                <div class="detail-item">
+                    <span class="icon">📅</span>
+                    <span id="best-date" class="val">--</span>
+                    <span class="label-sm">Best Date</span>
+                </div>
+                <div class="detail-item">
+                    <span class="icon">⏰</span>
+                    <span id="best-time" class="val">--</span>
+                    <span class="label-sm">Peak Window</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Photography Assistant -->
+        <section class="card glassmorphism photo-card">
+            <h3>Photography Assistant</h3>
+            <div class="photo-stats">
+                <div class="success-circle">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="success-progress" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text id="success-text" x="18" y="20.35" class="percentage">--%</text>
+                    </svg>
+                    <span class="label-sm">Success Rate</span>
+                </div>
+                <div class="photo-info">
+                    <p><strong>Target:</strong> <span id="photo-direction">--</span></p>
+                    <p><strong>Config:</strong> <span id="photo-settings">--</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Explanation & Weather -->
+        <section class="card glassmorphism exp-card">
+            <h3>Current Conditions</h3>
+            <div class="weather-data dashboard-weather">
+                <div class="weather-item">
+                    <span class="icon">☁️</span>
+                    <span id="w-cloud" class="w-val">--%</span>
+                    <span class="w-label">Clouds</span>
+                </div>
+                <div class="weather-item">
+                    <span class="icon">🌡️</span>
+                    <span id="w-temp" class="w-val">--°C</span>
+                    <span class="w-label">Temp</span>
+                </div>
+                <div class="weather-item">
+                    <span class="icon">💧</span>
+                    <span id="w-humidity" class="w-val">--%</span>
+                    <span class="w-label">Humidity</span>
+                </div>
+            </div>
+            <div class="explanation-box" id="explanation-list">
+                <p>Analyzing atmospheric data...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Fetching deep space and atmospheric data...</p>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
