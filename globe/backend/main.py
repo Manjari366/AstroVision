@@ -1,7 +1,10 @@
 import math
 import random
+import os
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 import httpx
 from sklearn.ensemble import RandomForestClassifier
 import numpy as np
@@ -225,5 +228,13 @@ async def get_heatmap(lat: float, lon: float):
         
     return {"heatmap": result}
 
+frontend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../frontend"))
+# app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
+
+@app.get("/")
+async def serve_index():
+    return FileResponse(os.path.join(frontend_dir, "index.html"))
+
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8001)
+    port = int(os.environ.get("PORT", 8001))
+    uvicorn.run(app, host="0.0.0.0", port=port)
